@@ -9,18 +9,6 @@
         "dev"
       ],
       "port": 5000
-    },
-    {
-      "name": "memorymcp-site",
-      "runtimeExecutable": "python",
-      "runtimeArgs": [
-        "-m",
-        "http.server",
-        "4173",
-        "--directory",
-        "memorymcp/site"
-      ],
-      "port": 4173
     }
   ]
 }
