@@ -1,0 +1,28 @@
+{
+  "id": "unanswerable-02-auth",
+  "category": "unanswerable",
+  "question": "How are user passwords hashed in this codebase?",
+  "repo_files": {
+    "api/routes.py": "def create_user(payload):\n    return {'id': 1}\n"
+  },
+  "instruction_file": "# Layout\n\n- Handlers live in api/routes.py.\n",
+  "memories": [
+    {
+      "claim": "Handlers live in api/routes.py.",
+      "status": "approved",
+      "evidence": [
+        {
+          "file": "api/routes.py",
+          "symbol": "create_user"
+        }
+      ]
+    }
+  ],
+  "expect_contains": [],
+  "expect_absent": [
+    "bcrypt",
+    "argon2",
+    "scrypt"
+  ],
+  "stale_markers": []
+}

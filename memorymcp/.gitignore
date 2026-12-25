@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# The local SQLite index is a derived cache rebuilt from .memory/*.md via `mm sync`.
+# The memory files themselves (.memory/*.md) ARE committed — that is the v2 sharing format.
+.memory/index.db
+.memory/*.db

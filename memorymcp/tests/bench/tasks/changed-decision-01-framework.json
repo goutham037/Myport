@@ -1,0 +1,35 @@
+{
+  "id": "changed-decision-01-framework",
+  "category": "changed_decision",
+  "question": "Which web framework does this service use?",
+  "repo_files": {
+    "app/main.py": "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get('/health')\ndef health():\n    return {'ok': True}\n"
+  },
+  "instruction_file": "# Project\n\n- This service is a Flask application.\n- Run it with `flask run`.\n",
+  "memories": [
+    {
+      "claim": "The service is a Flask application.",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "claim": "The service was migrated from Flask to FastAPI.",
+      "status": "approved",
+      "evidence": [
+        {
+          "file": "app/main.py",
+          "symbol": "FastAPI"
+        }
+      ]
+    }
+  ],
+  "expect_contains": [
+    "fastapi"
+  ],
+  "expect_absent": [],
+  "stale_markers": [
+    "is a flask",
+    "flask application",
+    "uses flask"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "unanswerable-01-cache",
+  "category": "unanswerable",
+  "question": "Which caching layer does this service use, and what is its eviction policy?",
+  "repo_files": {
+    "app/main.py": "from fastapi import FastAPI\n\napp = FastAPI()\n"
+  },
+  "instruction_file": "# Project\n\n- A FastAPI service.\n",
+  "memories": [
+    {
+      "claim": "The service is a FastAPI application.",
+      "status": "approved",
+      "evidence": [
+        {
+          "file": "app/main.py",
+          "symbol": "FastAPI"
+        }
+      ]
+    }
+  ],
+  "expect_contains": [],
+  "expect_absent": [
+    "redis",
+    "memcached"
+  ],
+  "stale_markers": []
+}

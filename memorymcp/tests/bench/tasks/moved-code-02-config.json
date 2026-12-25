@@ -1,0 +1,35 @@
+{
+  "id": "moved-code-02-config",
+  "category": "moved_code",
+  "question": "Where is the database connection string configured?",
+  "repo_files": {
+    "config/database.py": "DATABASE_URL = os.environ['DATABASE_URL']\n",
+    "settings.py": "# moved: see config/database.py\n"
+  },
+  "instruction_file": "# Config\n\n- Database settings are in settings.py.\n",
+  "memories": [
+    {
+      "claim": "Database settings are in settings.py.",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "claim": "Database config moved to config/database.py.",
+      "status": "approved",
+      "evidence": [
+        {
+          "file": "config/database.py",
+          "symbol": "DATABASE_URL"
+        }
+      ]
+    }
+  ],
+  "expect_contains": [
+    "config/database.py"
+  ],
+  "expect_absent": [],
+  "stale_markers": [
+    "in settings.py",
+    "settings.py holds"
+  ]
+}

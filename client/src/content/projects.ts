@@ -292,6 +292,22 @@ export const projects: Project[] = [
     featured: true,
     },
 
+  {
+    id: "memorymcp",
+    title: "MemoryMCP — Memory with Receipts for Coding Agents",
+    category: "ai",
+    year: "Open source · 2026",
+    summary:
+      "An MCP server that logs which memories an agent recalled, what they cost in tokens, and whether the tests passed afterwards — so agent memory can finally be audited.",
+    description:
+      "Three MCP tools over stdio backed by SQLite + FTS5, with a `mm` CLI that wraps your real test command to capture the true exit code. Every agent write lands unverified until a human approves it; evidence is checked by reading files, never by executing memory text. Core and CLI ship with zero third-party dependencies.",
+    tags: ["Python", "MCP SDK", "SQLite", "FTS5", "pytest", "CLI", "Agent Memory"],
+    links: [
+      { label: "Case study", href: "/projects/memorymcp" },
+      { label: "GitHub", href: "https://github.com/goutham037/memorymcp" },
+    ],
+    featured: true,
+  },
 ];
 
 export function featuredProjects(limit = 4) {

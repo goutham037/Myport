@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MemoryMCP — memory with receipts for coding agents</title>
+<meta name="description" content="Your coding agent remembers things about your repo. MemoryMCP shows you which memories it recalled, roughly what they cost, and whether your tests passed afterwards." />
+<meta property="og:title" content="MemoryMCP — memory with receipts for coding agents" />
+<meta property="og:description" content="Most memory tools ask you to take it on faith. This one prints a receipt." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="masthead">
+  <a class="wordmark" href="#top">
+    <span class="wordmark-mark" aria-hidden="true">▚</span>
+    MemoryMCP
+  </a>
+  <nav aria-label="Primary">
+    <a href="#why">Why</a>
+    <a href="#how">How</a>
+    <a href="#limits">Limits</a>
+    <a class="nav-cta" href="https://github.com/goutham037/memorymcp">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ─── hero ─────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Open source · MCP server · Python</p>
+      <h1>
+        Your agent says it<br />
+        <em>remembered.</em><br />
+        Here's the receipt.
+      </h1>
+      <p class="lede">
+        Coding agents accumulate memory about your repo. Nobody can tell whether any
+        of it helped. MemoryMCP logs which memories were recalled, roughly what they
+        cost in tokens, and whether your tests passed afterwards.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-ink" href="#install">Install it</a>
+        <a class="btn btn-ghost" href="https://github.com/goutham037/memorymcp">Read the source</a>
+      </div>
+      <p class="hero-note">
+        No LLM calls. No background token spend. SQLite on your machine.
+      </p>
+    </div>
+
+    <!-- the printout -->
+    <div class="printout-wrap">
+      <figure class="printout" role="img"
+        aria-label="A MemoryMCP receipt showing commit 7a43cc89e02f, test pytest -q, result FAIL exit 1, three memories recalled totalling about 36 tokens, and a note that the memories are suspect rather than proven.">
+        <div class="perf perf-top" aria-hidden="true"></div>
+        <pre class="receipt-body">
+<span class="r-title">MemoryMCP receipt</span>  <span class="r-dim">01MANQRP1RCC…</span>
+<span class="r-rule">────────────────────────────────────</span>
+  repo     <span class="r-dim">~/acme-api</span>
+  commit   <span class="r-dim">7a43cc89e02f</span>
+  test     <span class="r-dim">pytest -q</span>
+  result   <span class="r-fail">FAIL (exit 1)</span>
+
+  recalled 3 memories  ~36 tokens
+
+  <span class="r-ok">[ok]</span> always run tests before pushing
+  <span class="r-unv">[? ]</span> the api listens on port 5000
+  <span class="r-stale">[! ]</span> use python 3.10 for the build
+
+<span class="r-rule">── suspect ─────────────────────────</span>
+  3 memories were live when these
+  tests failed. That is correlation,
+  not cause.
+      <span class="r-dim">→ mm suspects</span>
+</pre>
+        <div class="perf perf-bottom" aria-hidden="true"></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ─── why ──────────────────────────────────────────────── -->
+  <section id="why" class="band">
+    <h2 class="section-head"><span class="num">01</span> Three failures nobody can see</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Stale notes beat the code</h3>
+        <p>
+          An agent reads a <code>CLAUDE.md</code> written six months ago and repeats it
+          with total confidence. The code says otherwise. Nothing flags the conflict.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Cost arrives unannounced</h3>
+        <p>
+          Memory tools that capture in the background can spend more tokens than the
+          work you asked for. You find out on the invoice, not in the moment.
+        </p>
+      </article>
+      <article class="card">
+        <h3>No feedback loop</h3>
+        <p>
+          A memory is recalled. Work happens. Tests pass or fail. Nothing connects
+          those events, so a bad memory survives indefinitely.
+        </p>
+      </article>
+    </div>
+    <p class="band-close">
+      The fix isn't a smarter memory. It's a record of what was handed over and what
+      happened next.
+    </p>
+  </section>
+
+  <!-- ─── how ──────────────────────────────────────────────── -->
+  <section id="how" class="band band-ink">
+    <h2 class="section-head"><span class="num">02</span> How it works</h2>
+    <pre class="pipeline" aria-label="Architecture: a coding agent calls recall, remember and forget over MCP stdio. Writes pass a gate into SQLite with full-text search, then a token budget, then the receipt log. Separately, mm test wrapping pytest records the real exit code into the same receipt log.">
+  coding agent ──MCP (stdio)──▶  recall · remember · forget
+                                          │
+                   write gate ──▶ SQLite + FTS5 ──▶ token budget ──▶ receipt log
+                                          ▲
+              mm test -- pytest  ─────────┘  (records the real exit code)
+    </pre>
+    <div class="rules">
+      <div class="rule">
+        <span class="rule-n">Rule 1</span>
+        <h3>The agent is never trusted to report</h3>
+        <p>
+          A server only knows what it <em>returned</em>, so that's all it claims. The
+          pass/fail comes from <code>mm test</code> wrapping your real command and
+          recording the actual exit code — not from an agent saying "tests passed".
+        </p>
+      </div>
+      <div class="rule">
+        <span class="rule-n">Rule 2</span>
+        <h3>Nothing is trusted until a human approves it</h3>
+        <p>
+          Every agent write lands <code>unverified</code>. <code>mm approve</code>
+          promotes it and writes a reviewable <code>.memory/&lt;id&gt;.md</code> you can
+          commit and diff in a pull request, like any other code.
+        </p>
+      </div>
+    </div>
+    <p class="band-close dim">
+      Memory is data, never commands. Cited evidence is checked by reading files and
+      matching strings — nothing from a memory is ever executed. Secrets are stripped
+      before anything is written.
+    </p>
+  </section>
+
+  <!-- ─── install ──────────────────────────────────────────── -->
+  <section id="install" class="band">
+    <h2 class="section-head"><span class="num">03</span> Sixty seconds</h2>
+    <div class="terminal">
+      <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+      <pre class="terminal-body"><span class="c">$</span> pip install -e ".[server]"
+<span class="c">$</span> mm doctor                 <span class="cm"># checks python, FTS5, SDK, store, agent config</span>
+
+<span class="c">$</span> cd your-repo
+<span class="c">$</span> mm import CLAUDE.md        <span class="cm"># existing notes → unverified memories</span>
+<span class="c">$</span> mm recall "which port"     <span class="cm"># what an agent would get back</span>
+<span class="c">$</span> mm test -- pytest          <span class="cm"># runs your tests, prints the receipt</span>
+<span class="c">$</span> mm suspects                <span class="cm"># memories live when tests failed</span></pre>
+    </div>
+    <div class="wire">
+      <h3>Wire it into any MCP agent</h3>
+      <pre class="snippet">{
+  <span class="k">"mcpServers"</span>: {
+    <span class="k">"memorymcp"</span>: {
+      <span class="k">"command"</span>: <span class="s">"memorymcp"</span>,
+      <span class="k">"env"</span>: { <span class="k">"MEMORYMCP_REPO"</span>: <span class="s">"${workspaceFolder}"</span> }
+    }
+  }
+}</pre>
+      <p>
+        Three tools: <code>remember</code>, <code>recall</code>, <code>forget</code>.
+        Works anywhere MCP works. Claude Code hooks are optional and print the receipt
+        when a session ends.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── limits ───────────────────────────────────────────── -->
+  <section id="limits" class="band band-paper">
+    <h2 class="section-head"><span class="num">04</span> What it does not do</h2>
+    <p class="limits-intro">
+      A tool whose whole premise is receipts should be honest about its own. These are
+      real limits, not modesty.
+    </p>
+    <ul class="limits">
+      <li>
+        <strong>It reports what was recalled, not what was used.</strong>
+        A server cannot see inside the agent's reasoning. It knows what it handed over.
+      </li>
+      <li>
+        <strong>A failed test marks memories suspect, not guilty.</strong>
+        <code>mm suspects</code> shows pass/fail counts across runs and lets you judge.
+        It never names a cause, because correlation isn't one.
+      </li>
+      <li>
+        <strong>It cannot stop an agent ignoring a memory.</strong>
+        Grounding reduces the odds of a confident wrong answer. It does not remove them.
+      </li>
+      <li>
+        <strong>It does not enlarge a context window.</strong>
+        MCP can't. The goal is to search a long history and return about 8k tokens of it.
+      </li>
+      <li>
+        <strong>There are no benchmark results yet.</strong>
+        The harness ships with five arms and four task categories. Nobody has run the
+        paid arm. Any number you see elsewhere should come with a link to a run —
+        including ours, when there is one.
+      </li>
+    </ul>
+  </section>
+
+  <section class="closer">
+    <h2>Early, local, and honest about it</h2>
+    <p>
+      Single-user and local today. Team sharing works by committing reviewed memory
+      files and gating them in CI. A hosted service does not exist and won't until a
+      team asks for one.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-ink" href="https://github.com/goutham037/memorymcp">Clone it on GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <p>MemoryMCP — MIT licensed. Built in the open.</p>
+  <p class="dim">No analytics on this page. No cookies. Nothing to accept.</p>
+</footer>
+
+</body>
+</html>

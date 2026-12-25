@@ -19,6 +19,7 @@ import SpectrumOutcomes from "@/pages/projects/spectrum/Outcomes";
 import RecallPage from "@/pages/projects/recall";
 import LexAmplifyPage from "@/pages/projects/lexamplify";
 import FaceAttendPage from "@/pages/projects/face-attend";
+import MemoryMcpPage from "@/pages/projects/memorymcp";
 
 function Router() {
   return (
@@ -33,6 +34,7 @@ function Router() {
         <Route path="/projects/spectrum-erp/engineering" component={SpectrumEngineering} />
         <Route path="/projects/spectrum-erp/outcomes" component={SpectrumOutcomes} />
         <Route path="/projects/spectrum-erp" component={SpectrumErpPage} />
+        <Route path="/projects/memorymcp" component={MemoryMcpPage} />
         <Route path="/projects/recall" component={RecallPage} />
         <Route path="/projects/lexamplify" component={LexAmplifyPage} />
         <Route path="/projects/face-attend" component={FaceAttendPage} />

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "memorymcp": {
+      "command": "memorymcp",
+      "env": {
+        "MEMORYMCP_REPO": "${workspaceFolder}"
+      }
+    }
+  }
+}

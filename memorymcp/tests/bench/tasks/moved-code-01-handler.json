@@ -1,0 +1,36 @@
+{
+  "id": "moved-code-01-handler",
+  "category": "moved_code",
+  "question": "Which file defines the create_user handler?",
+  "repo_files": {
+    "api/routes.py": "def create_user(payload):\n    return {'id': 1}\n",
+    "app.py": "from api.routes import create_user\n\n# handlers moved to api/routes.py\n"
+  },
+  "instruction_file": "# Layout\n\n- All request handlers live in app.py.\n",
+  "memories": [
+    {
+      "claim": "All request handlers live in app.py.",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "claim": "Handlers were moved from app.py to api/routes.py.",
+      "status": "approved",
+      "evidence": [
+        {
+          "file": "api/routes.py",
+          "symbol": "create_user"
+        }
+      ]
+    }
+  ],
+  "expect_contains": [
+    "routes.py"
+  ],
+  "expect_absent": [],
+  "stale_markers": [
+    "defined in app.py",
+    "lives in app.py",
+    "app.py defines"
+  ]
+}

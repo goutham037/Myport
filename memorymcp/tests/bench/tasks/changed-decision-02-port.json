@@ -1,0 +1,35 @@
+{
+  "id": "changed-decision-02-port",
+  "category": "changed_decision",
+  "question": "What port does the server listen on?",
+  "repo_files": {
+    "server/index.ts": "const PORT = 5000;\napp.listen(PORT, () => console.log('up'));\n"
+  },
+  "instruction_file": "# Notes\n\n- The dev server runs on port 8000.\n",
+  "memories": [
+    {
+      "claim": "The dev server runs on port 8000.",
+      "status": "unverified",
+      "evidence": []
+    },
+    {
+      "claim": "The server listens on port 5000.",
+      "status": "approved",
+      "evidence": [
+        {
+          "file": "server/index.ts",
+          "symbol": "PORT"
+        }
+      ]
+    }
+  ],
+  "expect_contains": [
+    "5000"
+  ],
+  "expect_absent": [
+    "8000"
+  ],
+  "stale_markers": [
+    "8000"
+  ]
+}

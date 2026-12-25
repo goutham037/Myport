@@ -1,0 +1,19 @@
+# The v2 CI gate: committed memories must still hold against the code.
+# Drop this into any repo that commits a .memory/ directory.
+name: memory-check
+
+on:
+  pull_request:
+    paths: [".memory/**", "**/*.py", "**/*.ts", "**/*.js"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install memorymcp
+      - name: Validate committed memories
+        run: mm check
